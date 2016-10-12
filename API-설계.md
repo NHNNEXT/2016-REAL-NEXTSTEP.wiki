@@ -1,33 +1,28 @@
-# REST
+# REST API
 
-lectures
-courses
-issues
-discussions
-reply
+## GET /lectures
+- 전체 강의 목록
+- 퍼미션X
+- 페이징?
+- 교수별로 분류 => 클라이언트/서버?
+- 예정/진행중인 강의만 표시
+- 끝난 강의는 추가 요청으로 받아오기
+- 한번에 다 주고 => 검색(필터)
+- 끝난 강의도 검색에는 포함
+- 특정한 교수의 전체 강의를 검색 (?)
 
-# GET /lectures
- 전체 강의 목록
- 퍼미션X
- 페이징?
- 교수별로 분류 => 클라이언트/서버?
- 예정/진행중인 강의만 표시
- 끝난 강의는 추가 요청으로 받아오기
- 한번에 다 주고 => 검색(필터)
- 끝난 강의도 검색에는 포함
- 특정한 교수의 전체 강의를 검색 (?)
+## GET /lectures/search?query=${query}
+- 해당하는 이름을 contains 하는 lectures 반환
+- 끝난 강의도 포함
 
-# GET /lectures/search?query=${query}
- 해당하는 이름을 contains 하는 lectures 반환
- 끝난 강의도 포함
+## GET /lectures/search?professor=${professorId}&state=closed
+- 특정한 교수의 강의인데 끝난 강의들
 
-# GET /lectures/search?professor=${professorId}&state=closed
- 특정한 교수의 강의인데 끝난 강의들
+## GET /lectures/${lectureId}
+- 특정한 강의에 대한 정보 반환
 
-# GET /lectures/${lectureId}
- 특정한 강의에 대한 정보 반환
-
-[
+```json
+{
   "id": 1,
   "name": "강의 이름",
   "instructors": [
@@ -43,11 +38,13 @@ reply
       "title": "수업 제목"
     }
   ]
-]
+}
+```
 
-# GET /lectures/${lectureId}/participants
- 권한 검사 => 해당 강의의 강사만 접근 가능
+## GET /lectures/${lectureId}/participants
+- 권한 검사 => 해당 강의의 강사만 접근 가능
 
+```json
 [
   {
     "id": 1,
@@ -55,34 +52,40 @@ reply
     "avatar_url": "https://..."
   }
 ]
+```
 
-# PATCH /lectures/${lectureId}/courses
- 강의 내에서 수업의 순서 변경
- 권한 검사 => 해당 강의의 강사만 변경 가능
+## PATCH /lectures/${lectureId}/courses
+- 강의 내에서 수업의 순서 변경
+- 권한 검사 => 해당 강의의 강사만 변경 가능
 
+```json
 {
   "swap": [17, 24]
 }
+```
 
-# DELETE /lectures/${lectureId}
- 강의 삭제
- 권한 검사 => 해당 강의의 강사만 삭제 가능
+## DELETE /lectures/${lectureId}
+- 강의 삭제
+- 권한 검사 => 해당 강의의 강사만 삭제 가능
 
-# DELETE /courses/${courseId}
- 수업 삭제
- 권한 검사 => 해당 강의의 강사만 삭제 가능
+## DELETE /courses/${courseId}
+- 수업 삭제
+- 권한 검사 => 해당 강의의 강사만 삭제 가능
 
-# PATCH /courses/${courseId}/issues
- 수업 내에서 학습목표의 순서 변경
- 권한 검사 => 해당 강의의 강사만 변경 가능
+## PATCH /courses/${courseId}/issues
+- 수업 내에서 학습목표의 순서 변경
+- 권한 검사 => 해당 강의의 강사만 변경 가능
 
+```json
 {
   "swap": [17, 24]
 }
+```
 
-# GET /issues/${issueId}
- 특정한 학습목표에 대한 정보 반환
+## GET /issues/${issueId}
+- 특정한 학습목표에 대한 정보 반환
 
+```json
 {
   "id": 1,
   "course": {
@@ -95,14 +98,15 @@ reply
   "attachments": [
   ]
 }
+```
 
-# DELETE /issues/${issueId}
- 학습목표 삭제
- 권한 검사 => 해당 강의의 강사만 삭제 가능
+## DELETE /issues/${issueId}
+- 학습목표 삭제
+- 권한 검사 => 해당 강의의 강사만 삭제 가능
 
-# GET /issues/${issueId}/participants
- 학습목표의 개인별 진행상황 표시
- 권한 검사 => 해당 강의의 강사만 접근 가능
+## GET /issues/${issueId}/participants
+- 학습목표의 개인별 진행상황 표시
+- 권한 검사 => 해당 강의의 강사만 접근 가능
 
 {
   "7": "close",
@@ -110,18 +114,12 @@ reply
   "21": "close"
 }
 
-# PATCH /issues/${issueId}
- 학습목표의 개인별 진행상황 변경
- 권한 검사 => 해당 강의의 수강생/강사만 변경 가능
+## PATCH /issues/${issueId}
+- 학습목표의 개인별 진행상황 변경
+- 권한 검사 => 해당 강의의 수강생/강사만 변경 가능
 
+```json
 {
   "state": "close"
 }
-
-# 각각의 학습목표에 대해서 개개인이 상태 표시
-
-# Lecture 안에서 Course 순서
-# Course 안에서 Issue 순서
-
-@OrderColumn
-Collections.swap
+```
