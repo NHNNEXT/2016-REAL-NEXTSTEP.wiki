@@ -27,7 +27,7 @@
 | id | integer | **`@Id @GeneratedValue `** |
 | title | string | **Required.** 수업 제목 (e.g., 10월 7일 수업) |
 | lecture | reference | **Required.** **`@ManyToOne`** 수업이 포함된 강의 |
-| goals | reference | **`@OneToMany`** 수업에 포함된 학습목표 목록 |
+| issues | reference | **`@OneToMany`** 수업에 포함된 학습목표 목록 |
 
 ## Goal/Issue (학습목표)
 | Name | Type | Description |
