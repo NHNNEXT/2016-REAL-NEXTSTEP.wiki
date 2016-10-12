@@ -17,7 +17,7 @@
 | name | string | **Required.** 강의 이름 (e.g., 실전프로젝트) |
 | description | string | 강의에 대한 간략한 설명 **(논의 필요)** |
 | professor | reference | **Required.** 강의를 담당하는 교수 |
-| status | enum | **Required.** 강의의 상태 (예정, 진행중, 완료) |
+| state | enum | **Required.** 강의의 상태 (예정, 진행중, 완료) |
 | participants | reference | **`@ManyToMany`** 강의에 참여하는 학생 목록 |
 | courses | reference | **`@OneToMany`** 강의에 포함된 수업 목록 |
 
