@@ -12,7 +12,20 @@
 - 한번에 다 주고 => 검색(필터)
 - 끝난 강의도 검색에는 포함
 - 특정한 교수의 전체 강의를 검색 (?)
+```json
+ {
+ "id":1,
+ "name": "교수 이름",
+ "lectures": [
+      {
 
+ 		"id": 1,
+ 		"name": "HCI",
+ 		"status": "UPCOMMING"
+       } 
+   ]
+ }
+```
 ## GET /lectures/search?query=${query}
 - 해당하는 이름을 contains 하는 lectures 반환
 - 끝난 강의도 포함
