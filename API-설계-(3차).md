@@ -286,3 +286,15 @@ Content-type: multipart/form-data
   }
 ]
 ```
+
+## 수강승인 기능
+- `frontend` 수강생 목록에서 강의자가 수강 승인/거부/철회 가능
+
+### PATCH `/lectures/${lectureId}/participants`
+```json
+{
+    "7": "approve",
+    "10": "decline",
+    "12": "revoke"
+}
+```
